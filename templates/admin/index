@@ -1,0 +1,140 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Trang chủ thư viện số{% endblock %}
+
+{% block content %}
+<section class="featured-panel">
+    <div class="featured-left">
+        <h2>Tài liệu thịnh hành</h2>
+        <div class="featured-main">
+            <a class="cover-cover" href="{{ url_for('index.book_detail', book_id=books[0]['id']) if books else '#' }}" aria-label="Bìa sách"></a>
+            <div class="featured-meta">
+                <h3>{{ books[0]['title'] if books else 'Tiếng Việt 4 - Chân trời sáng tạo' }}</h3>
+                <p class="meta-row">1k lượt xem | 11 lượt thích</p>
+                <p>Thể loại: {{ books[0]['category'] if books else 'Thư mục Tiếng Việt' }}</p>
+                <p>Hình thức: Sách điện tử</p>
+                {% if books %}
+                <a class="main-action" href="{{ url_for('index.book_detail', book_id=books[0]['id']) }}">Xem chi tiết</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <aside class="featured-list">
+        {% for book in books %}
+        <a class="side-item" href="{{ url_for('index.book_detail', book_id=book['id']) }}">
+            <div class="small-cover" aria-label="Bìa sách nhỏ"></div>
+            <div>
+                <h4>{{ book['title'] }}</h4>
+                <p>Sách điện tử | {{ book['category'] }}</p>
+            </div>
+        </a>
+        {% else %}
+        <article class="side-item">
+            <div class="small-cover" aria-label="Bìa sách nhỏ"></div>
+            <div>
+                <h4>Chưa có dữ liệu</h4>
+                <p>Vui lòng cập nhật thêm sách.</p>
+            </div>
+        </article>
+        {% endfor %}
+    </aside>
+</section>
+
+<section id="categories" class="category-bar">
+    <h3>Danh mục tài liệu</h3>
+    <div class="category-items">
+        <a class="category-btn" href="{{ url_for('index.home') }}">Tất cả tài liệu</a>
+        <a class="category-btn" href="{{ url_for('index.home', category='Lập trình') }}">Sách lập trình</a>
+        <a class="category-btn" href="{{ url_for('index.home', category='Web Development') }}">Sách điện tử</a>
+        <a class="category-btn" href="{{ url_for('index.home', category='Database') }}">Sách cơ sở dữ liệu</a>
+        <a class="category-btn" href="{{ url_for('index.home', category='Toán') }}">Sách Toán</a>
+        <a class="category-btn" href="{{ url_for('index.home', category='Tiếng Việt') }}">Sách Tiếng Việt</a>
+    </div>
+    {% if selected_category %}
+    <p class="selected-note">Đang lọc theo danh mục: <strong>{{ selected_category }}</strong></p>
+    {% endif %}
+</section>
+
+<section id="new-books" class="shelf-section">
+    <div class="section-head">
+        <h3>Sách mới thêm</h3>
+        <a href="#database">Xem tất cả</a>
+    </div>
+    <div class="book-row">
+        {% for book in books %}
+        <a class="book-card" href="{{ url_for('index.book_detail', book_id=book['id']) }}">
+            <div class="book-cover" aria-label="Bìa sách"></div>
+            <h4>{{ book['title'] }}</h4>
+            <p>{{ book['author'] }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="shelf-section">
+    <div class="section-head">
+        <h3>Sách điện tử</h3>
+        <a href="#database">Xem tất cả</a>
+    </div>
+    <div class="book-row">
+        {% for book in books %}
+        <a class="book-card" href="{{ url_for('index.book_detail', book_id=book['id']) }}">
+            <div class="book-cover alt-cover" aria-label="Bìa sách"></div>
+            <h4>{{ book['title'] }}</h4>
+            <p>{{ book['category'] }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="database" class="database-section">
+    <div class="section-head">
+        <h2>Thống kê kho sách</h2>
+        <a href="/">Làm mới</a>
+    </div>
+    <div class="quick-stats">
+        <article>
+            <h4>{{ stats['total_books'] }}</h4>
+            <p>Tổng số sách</p>
+        </article>
+        <article>
+            <h4>{{ stats['total_authors'] }}</h4>
+            <p>Tác giả</p>
+        </article>
+        <article>
+            <h4>{{ stats['total_categories'] }}</h4>
+            <p>Thể loại</p>
+        </article>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tiêu đề</th>
+                <th>Tác giả</th>
+                <th>Thể loại</th>
+                <th>Năm XB</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book['id'] }}</td>
+                    <td><a class="table-link" href="{{ url_for('index.book_detail', book_id=book['id']) }}">{{ book['title'] }}</a></td>
+                    <td>{{ book['author'] }}</td>
+                    <td>{{ book['category'] }}</td>
+                    <td>{{ book['published_year'] }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Chưa có dữ liệu sách.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

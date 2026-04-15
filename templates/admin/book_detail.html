@@ -1,0 +1,17 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Chi tiết sách{% endblock %}
+
+{% block content %}
+<section class="detail-section">
+    <div class="detail-cover" aria-label="Bìa sách"></div>
+    <div class="detail-content">
+        <p class="detail-badge">Chi tiết sách</p>
+        <h2>{{ book['title'] }}</h2>
+        <p><strong>Tác giả:</strong> {{ book['author'] }}</p>
+        <p><strong>Thể loại:</strong> {{ book['category'] }}</p>
+        <p><strong>Năm xuất bản:</strong> {{ book['published_year'] }}</p>
+        <a class="main-action" href="{{ url_for('index.home') }}">Quay lại trang chủ</a>
+    </div>
+</section>
+{% endblock %}
